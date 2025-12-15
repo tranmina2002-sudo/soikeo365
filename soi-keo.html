@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soi Kèo Bóng Đá - SoiKeo365</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            border: 2px solid rgba(255,215,0,0.3);
+        }
+        
+        .logo {
+            text-align: center;
+            color: #ffd700;
+            font-size: 3em;
+            font-weight: 900;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+        
+        .tagline {
+            text-align: center;
+            color: #fff;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .nav-tab {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.2);
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .nav-tab:hover {
+            background: rgba(255,215,0,0.2);
+            border-color: #ffd700;
+        }
+        
+        .nav-tab.active {
+            background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+            border-color: #ffd700;
+            color: #1a1a2e;
+        }
+        
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2.2fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        /* Matches Section */
+        .matches-main {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .match-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            border-left: 8px solid #ffd700;
+            transition: all 0.3s;
+        }
+        
+        .match-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        }
+        
+        .match-card.mega-hot {
+            border-left-color: #ff3333;
+            background: linear-gradient(135deg, #fff 0%, #fff5f5 100%);
+        }
+        
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .match-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .match-badge.mega-hot {
+            background: linear-gradient(135deg, #ff3333 0%, #ff6b6b 100%);
+            color: white;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .match-badge.hot {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #333;
+        }
+        
+        .match-time {
+            color: #666;
+            font-size: 0.95em;
+        }
+        
+        .match-teams {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .team-name {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #1e3c72;
+            margin: 10px 0;
+        }
+        
+        .vs {
+            color: #ff3333;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .league-info {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+        
+        /* Analysis Section */
+        .analysis-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .analysis-title {
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+        }
+        
+        .analysis-content {
+            color: #495057;
+            line-height: 1.8;
+        }
+        
+        /* Prediction Box */
+        .prediction-box {
+            background: linear-gradient(135deg, rgba(255,215,0,0.1) 0%, rgba(255,215,0,0.2) 100%);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #ffd700;
+        }
+        
+        .prediction-title {
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .prediction-items {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .prediction-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .prediction-label {
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .prediction-value {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+        
+        .confidence {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        /* Sidebar */
+        .matches-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        /* Big Register Button */
+        .big-register-container {
+            margin-bottom: 0;
+        }
+        
+        .big-register-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(135deg, #ff3333 0%, #ff6b6b 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(255,51,51,0.4);
+            animation: pulse-glow 2s infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 8px 25px rgba(255,51,51,0.4);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 12px 35px rgba(255,51,51,0.6);
+                transform: scale(1.02);
+            }
+        }
+        
+        .big-register-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 40px rgba(255,51,51,0.6);
+        }
+        
+        .register-icon {
+            font-size: 3em;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .register-text {
+            flex: 1;
+        }
+        
+        .register-title {
+            font-size: 1.2em;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .register-subtitle {
+            font-size: 0.85em;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+        
+        /* Sidebar Card */
+        .sidebar-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+        
+        .quick-link {
+            display: block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            margin-bottom: 10px;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .quick-link:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+        
+        .quick-link.primary {
+            background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+            color: #333;
+        }
+        
+        /* Stats Card */
+        .stats-mini {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .stats-mini-label {
+            color: #666;
+        }
+        
+        .stats-mini-value {
+            font-weight: bold;
+            color: #28a745;
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .prediction-items {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🎰 SOIKEO365</div>
+            <div class="tagline">Soi Kèo Bóng Đá Chuyên Nghiệp - Tỷ Lệ Chính Xác 82%</div>
+            <div class="nav-tabs">
+                <button class="nav-tab" onclick="window.location.href='index.html'">🎰 Xổ Số</button>
+                <button class="nav-tab active">⚽ Soi Kèo</button>
+                <button class="nav-tab" onclick="window.location.href='thong-ke.html'">📊 Thống Kê</button>
+            </div>
+        </header>
+
+        <div class="content-grid">
+            <!-- MATCHES MAIN -->
+            <div class="matches-main">
+                <!-- Match 1 - MEGA HOT -->
+                <div class="match-card mega-hot">
+                    <div class="match-header">
+                        <div class="match-badge mega-hot">🔥🔥🔥 MEGA HOT</div>
+                        <div class="match-time">⏰ Hôm nay, 22:00 • 🏆 Premier League</div>
+                    </div>
+                    
+                    <div class="match-teams">
+                        <div class="team-name">Manchester United</div>
+                        <div class="vs">VS</div>
+                        <div class="team-name">Liverpool</div>
+                    </div>
+                    
+                    <div class="league-info">
+                        🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League • Round 17 • Old Trafford
+                    </div>
+                    
+                    <div class="analysis-section">
+                        <div class="analysis-title">📊 Phân Tích Phong Độ:</div>
+                        <div class="analysis-content">
+                            <strong>Man United:</strong> 5 trận gần nhất: W-D-W-L-W. Đang có phong độ khá tốt trên sân nhà với 4/5 trận thắng. Hàng công ghi trung bình 2.1 bàn/trận.<br><br>
+                            <strong>Liverpool:</strong> 5 trận gần nhất: W-W-W-D-W. Phong độ xuất sắc, chưa thua trong 8 trận liên tiếp. Hàng công mạnh mẽ với Salah đang rất sung.
+                        </div>
+                    </div>
+                    
+                    <div class="analysis-section">
+                        <div class="analysis-title">⚔️ Đối Đầu Trực Tiếp:</div>
+                        <div class="analysis-content">
+                            5 trận gần nhất: Liverpool 3 thắng, Hòa 1, Man United 1 thắng. Tổng số bàn thắng trung bình: 3.2 bàn/trận. Trận gần nhất Liverpool thắng 3-1.
+                        </div>
+                    </div>
+                    
+                    <div class="prediction-box">
+                        <div class="prediction-title">🎯 Dự Đoán Chi Tiết:</div>
+                        <div class="prediction-items">
+                            <div class="prediction-item">
+                                <div class="prediction-label">Kèo Châu Á</div>
+                                <div class="prediction-value">Liverpool -0.5</div>
+                            </div>
+                            <div class="prediction-item">
+                                <div class="prediction-label">Tài/Xỉu</div>
+                                <div class="prediction-value">TÀI 2.5</div>
+                            </div>
+                            <div class="prediction-item">
+                                <div class="prediction-label">Tỷ Số Chính Xác</div>
+                                <div class="prediction-value">1-2</div>
+                            </div>
+                        </div>
+                        <div class="confidence">
+                            ✅ Độ Tin Cậy: 85% • Win Rate Lịch Sử: 91%
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Match 2 - HOT -->
+                <div class="match-card">
+                    <div class="match-header">
+                        <div class="match-badge hot">⭐ HOT</div>
+                        <div class="match-time">⏰ Sáng mai, 03:00 • 🇪🇸 La Liga</div>
+                    </div>
+                    
+                    <div class="match-teams">
+                        <div class="team-name">Real Madrid</div>
+                        <div class="vs">VS</div>
+                        <div class="team-name">Barcelona</div>
+                    </div>
+                    
+                    <div class="league-info">
+                        🇪🇸 La Liga • Round 16 • Santiago Bernabéu
+                    </div>
+                    
+                    <div class="analysis-section">
+                        <div class="analysis-title">📊 Phân Tích Phong Độ:</div>
+                        <div class="analysis-content">
+                            <strong>Real Madrid:</strong> Bất bại 10 trận liên tiếp, đang dẫn đầu La Liga. Hàng công với Bellingham và Vinicius đang rất sắc bén.<br><br>
+                            <strong>Barcelona:</strong> Phong độ khởi sắc dưới thời Xavi với 7 trận thắng liên tiếp. Lewandowski đang trong phong độ cao.
+                        </div>
+                    </div>
+                    
+                    <div class="analysis-section">
+                        <div class="analysis-title">⚔️ Đối Đầu Trực Tiếp:</div>
+                        <div class="analysis-content">
+                            El Clasico luôn rất căng thẳng. 5 trận gần nhất: 2-2-1 nghiêng về Real Madrid. Trung bình 3.4 bàn thắng/trận.
+                        </div>
+                    </div>
+                    
+                    <div class="prediction-box">
+                        <div class="prediction-title">🎯 Dự Đoán Chi Tiết:</div>
+                        <div class="prediction-items">
+                            <div class="prediction-item">
+                                <div class="prediction-label">Kèo Châu Á</div>
+                                <div class="prediction-value">Real -0.25</div>
+                            </div>
+                            <div class="prediction-item">
+                                <div class="prediction-label">Tài/Xỉu</div>
+                                <div class="prediction-value">TÀI 3</div>
+                            </div>
+                            <div class="prediction-item">
+                                <div class="prediction-label">Tỷ Số Chính Xác</div>
+                                <div class="prediction-value">2-1</div>
+                            </div>
+                        </div>
+                        <div class="confidence">
+                            ✅ Độ Tin Cậy: 78% • Win Rate Lịch Sử: 85%
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Match 3 - HOT -->
+                <div class="match-card">
+                    <div class="match-header">
+                        <div class="match-badge hot">⭐ HOT</div>
+                        <div class="match-time">⏰ Sáng mai, 02:45 • 🇮🇹 Serie A</div>
+                    </div>
+                    
+                    <div class="match-teams">
+                        <div class="team-name">AC Milan</div>
+                        <div class="vs">VS</div>
+                        <div class="team-name">Juventus</div>
+                    </div>
+                    
+                    <div class="league-info">
+                        🇮🇹 Serie A • Round 15 • San Siro
+                    </div>
+                    
+                    <div class="analysis-section">
+                        <div class="analysis-title">📊 Phân Tích Phong Độ:</div>
+                        <div class="analysis-content">
+                            <strong>AC Milan:</strong> Phong độ khá ổn định với 3 thắng, 1 hòa trong 5 trận gần nhất. Hàng thủ chắc chắn với chỉ 0.8 bàn thua/trận.<br><br>
+                            <strong>Juventus:</strong> Đang có chuỗi 5 trận bất bại, phòng ngự rất chắc chắn. Vlahovic đang ghi bàn đều đặn.
+                        </div>
+                    </div>
+                    
+                    <div class="analysis-section">
+                        <div class="analysis-title">⚔️ Đối Đầu Trực Tiếp:</div>
+                        <div class="analysis-content">
+                            Derby Italia luôn khó đoán. 5 trận gần nhất: 2 hòa, 2 thắng Milan, 1 thắng Juve. Ít bàn thắng với trung bình 1.8 bàn/trận.
+                        </div>
+                    </div>
+                    
+                    <div class="prediction-box">
+                        <div class="prediction-title">🎯 Dự Đoán Chi Tiết:</div>
+                        <div class="prediction-items">
+                            <div class="prediction-item">
+                                <div class="prediction-label">Kèo Châu Á</div>
+                                <div class="prediction-value">ĐỒNG BANH</div>
+                            </div>
+                            <div class="prediction-item">
+                                <div class="prediction-label">Tài/Xỉu</div>
+                                <div class="prediction-value">XỈU 2.5</div>
+                            </div>
+                            <div class="prediction-item">
+                                <div class="prediction-label">Tỷ Số Chính Xác</div>
+                                <div class="prediction-value">1-1</div>
+                            </div>
+                        </div>
+                        <div class="confidence">
+                            ✅ Độ Tin Cậy: 72% • Win Rate Lịch Sử: 79%
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIDEBAR -->
+            <div class="matches-sidebar">
+                <!-- Big Register Button -->
+                <div class="big-register-container">
+                    <a href="https://t.me/HUYMASTERQH88" class="big-register-btn" target="_blank">
+                        <div class="register-icon">💎</div>
+                        <div class="register-text">
+                            <div class="register-title">ĐĂNG KÝ NHẬN TRẢI NGHIỆM</div>
+                            <div class="register-subtitle">Nhắn Telegram nhận khuyến mãi ngay!</div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="sidebar-card">
+                    <div class="sidebar-title">🔗 Liên Kết Nhanh</div>
+                    <a href="https://hq.wzqx.xyz/?inviteCode=45555616" class="quick-link primary" target="_blank">
+                        🎲 Nhà cái uy tín QH88
+                    </a>
+                    <a href="index.html" class="quick-link">
+                        🎰 Xem Kết Quả Xổ Số
+                    </a>
+                    <a href="thong-ke.html" class="quick-link">
+                        📊 Xem Thống Kê
+                    </a>
+                </div>
+
+                <!-- Stats This Week -->
+                <div class="sidebar-card">
+                    <div class="sidebar-title">📈 Thống Kê Tuần Này</div>
+                    <div class="stats-mini">
+                        <span class="stats-mini-label">Trận đã dự đoán:</span>
+                        <span class="stats-mini-value">21 trận</span>
+                    </div>
+                    <div class="stats-mini">
+                        <span class="stats-mini-label">Trận thắng:</span>
+                        <span class="stats-mini-value">18 trận ✅</span>
+                    </div>
+                    <div class="stats-mini">
+                        <span class="stats-mini-label">Win Rate:</span>
+                        <span class="stats-mini-value">85.7%</span>
+                    </div>
+                    <div class="stats-mini">
+                        <span class="stats-mini-label">Tips MEGA HOT:</span>
+                        <span class="stats-mini-value">5/5 🔥</span>
+                    </div>
+                </div>
+
+                <!-- VIP Info -->
+                <div class="sidebar-card" style="background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%); color: white;">
+                    <div class="sidebar-title" style="color: white;">👑 Gói VIP Độc Quyền</div>
+                    <div style="margin-bottom: 15px; line-height: 1.8;">
+                        ✅ 5-7 tips/ngày<br>
+                        ✅ Phân tích chi tiết<br>
+                        ✅ Hỗ trợ 24/7<br>
+                        ✅ Win rate 91%<br>
+                        ✅ Hoàn tiền nếu thua
+                    </div>
+                    <a href="https://t.me/HUYMASTERQH88" style="display: block; background: #ffd700; color: #6a11cb; padding: 15px; border-radius: 10px; text-align: center; text-decoration: none; font-weight: bold;" target="_blank">
+                        Đăng Ký VIP - 299K/tháng
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p style="font-size: 1.2em; font-weight: bold;">⚽ SOIKEO365.ONLINE</p>
+            <p style="margin-top: 10px; opacity: 0.8;">
+                Soi Kèo Chính Xác • Tips Chuyên Nghiệp
+            </p>
+            <p style="margin-top: 15px; font-size: 0.9em; opacity: 0.6;">
+                ⚠️ Website cung cấp thông tin uy tín. Soi Kèo Đẳng Cấp.
+            </p>
+            <p style="margin-top: 10px; font-size: 0.85em; opacity: 0.5;">
+                © HUYMASTERQH88. All rights reserved.
+            </p>
+        </footer>
+    </div>
+</body>
+</html>

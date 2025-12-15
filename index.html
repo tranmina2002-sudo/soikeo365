@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoiKeo365 - Kết Quả Xổ Số & Soi Kèo Bóng Đá</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            border: 2px solid rgba(255,215,0,0.3);
+        }
+        
+        .logo {
+            text-align: center;
+            color: #ffd700;
+            font-size: 3em;
+            font-weight: 900;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+        
+        .tagline {
+            text-align: center;
+            color: #fff;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .nav-tab {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.2);
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .nav-tab:hover {
+            background: rgba(255,215,0,0.2);
+            border-color: #ffd700;
+        }
+        
+        .nav-tab.active {
+            background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+            border-color: #ffd700;
+            color: #1a1a2e;
+        }
+        
+        /* Banner Ads */
+        .banner-ad {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            margin-bottom: 25px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .banner-ad:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+        
+        .banner-ad-top {
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2em;
+            text-align: center;
+            animation: pulse-banner 3s infinite;
+        }
+        
+        @keyframes pulse-banner {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.85; }
+        }
+        
+        .banner-ad-sidebar {
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            text-align: center;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2.2fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        /* LOTTERY SECTION - IFRAME */
+        .lottery-main {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .lottery-iframe-container {
+            background: white;
+            border-radius: 20px;
+            padding: 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .lottery-iframe-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 20px;
+            color: white;
+        }
+        
+        .lottery-iframe-title {
+            font-size: 1.8em;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .lottery-iframe-subtitle {
+            text-align: center;
+            opacity: 0.9;
+            font-size: 0.95em;
+        }
+        
+        .lottery-iframe {
+            width: 100%;
+            border: none;
+            background: white;
+            display: block;
+        }
+        
+        /* Region Tabs */
+        .region-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        .region-tab {
+            background: white;
+            border: 2px solid #dee2e6;
+            color: #495057;
+            padding: 10px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .region-tab:hover {
+            background: rgba(255,215,0,0.1);
+            border-color: #ffd700;
+        }
+        
+        .region-tab.active {
+            background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+            border-color: #ffd700;
+            color: white;
+        }
+        
+        /* SOCCER SIDEBAR */
+        .soccer-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .sidebar-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+        }
+        
+        .sidebar-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .sidebar-subtitle {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        /* Affiliate Links Section */
+        .affiliate-links {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .affiliate-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .affiliate-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        
+        .affiliate-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            text-align: center;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: block;
+            font-size: 0.9em;
+        }
+        
+        .affiliate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+        
+        .affiliate-btn.primary {
+            background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+            color: #333;
+            grid-column: span 2;
+        }
+        
+        /* Big Register Button */
+        .big-register-container {
+            margin-bottom: 20px;
+        }
+        
+        .big-register-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(135deg, #ff3333 0%, #ff6b6b 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(255,51,51,0.4);
+            animation: pulse-glow 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .big-register-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent,
+                rgba(255,255,255,0.3),
+                transparent
+            );
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 8px 25px rgba(255,51,51,0.4);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 12px 35px rgba(255,51,51,0.6);
+                transform: scale(1.02);
+            }
+        }
+        
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+        
+        .big-register-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 40px rgba(255,51,51,0.6);
+        }
+        
+        .register-icon {
+            font-size: 3em;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .register-text {
+            flex: 1;
+        }
+        
+        .register-title {
+            font-size: 1.2em;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .register-subtitle {
+            font-size: 0.85em;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+        
+        /* Match Card Compact */
+        .match-card-compact {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-left: 5px solid #ffd700;
+        }
+        
+        .match-card-compact:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+        
+        .match-card-compact.mega-hot {
+            border-left-color: #ff3333;
+            background: linear-gradient(135deg, #fff 0%, #fff5f5 100%);
+        }
+        
+        .match-badge-mini {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .match-badge-mini.mega-hot {
+            background: linear-gradient(135deg, #ff3333 0%, #ff6b6b 100%);
+            color: white;
+        }
+        
+        .match-badge-mini.hot {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #333;
+        }
+        
+        .match-time-compact {
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .match-teams-compact {
+            font-size: 1em;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        
+        .match-prediction-compact {
+            background: linear-gradient(135deg, rgba(255,215,0,0.1) 0%, rgba(255,215,0,0.2) 100%);
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 3px solid #ffd700;
+        }
+        
+        .prediction-label-compact {
+            font-size: 0.75em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .prediction-value-compact {
+            font-weight: bold;
+            color: #1e3c72;
+            font-size: 0.95em;
+        }
+        
+        .match-confidence {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #e9ecef;
+            font-size: 0.85em;
+        }
+        
+        .confidence-label {
+            color: #666;
+        }
+        
+        .confidence-value {
+            font-weight: bold;
+            color: #28a745;
+        }
+        
+        /* VIP Banner */
+        .vip-banner-compact {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(106,17,203,0.3);
+        }
+        
+        .vip-title-compact {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .vip-desc-compact {
+            font-size: 0.85em;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+        
+        .vip-btn-compact {
+            background: #ffd700;
+            color: #6a11cb;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .vip-btn-compact:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,210,255,0.3);
+        }
+        
+        .info-box h3 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+        
+        .info-box p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .content-grid {
+                grid-template-columns: 1.8fr 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .region-tabs {
+                flex-direction: column;
+            }
+            
+            .banner-ad-top {
+                height: 60px;
+                font-size: 1em;
+            }
+            
+            .affiliate-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🎰 SOIKEO365</div>
+            <div class="tagline">Kết Quả Xổ Số Tự Động - Soi Kèo Bóng Đá Chuẩn Xác</div>
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="window.location.href='index.html'">🎰 Xổ Số</button>
+                <button class="nav-tab" onclick="window.location.href='soi-keo.html'">⚽ Soi Kèo</button>
+                <button class="nav-tab" onclick="window.location.href='thong-ke.html'">📊 Thống Kê</button>
+            </div>
+        </header>
+
+        <!-- INFO BOX -->
+        <div class="info-box">
+            <h3>✨ Dữ liệu xổ số được cung cấp bởi Minh Ngọc™</h3>
+            <p>Cập nhật tự động, nhanh chóng và chính xác 100% từ nguồn uy tín nhất Việt Nam</p>
+        </div>
+
+        <!-- BANNER TOP -->
+        <div class="banner-ad" onclick="window.open('https://your-link.com', '_blank')">
+            <div class="banner-ad-top">
+                🎁 QUẢNG CÁO (728x90) - GOOGLE ADSENSE / BANNER ĐỐI TÁC 🎁
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <!-- LOTTERY MAIN CONTENT - MINH NGOC IFRAME -->
+            <div class="lottery-main">
+                <div class="lottery-iframe-container">
+                    <div class="lottery-iframe-header">
+                        <div class="lottery-iframe-title">
+                            🎰 KẾT QUẢ XỔ SỐ 3 MIỀN
+                        </div>
+                        <div class="lottery-iframe-subtitle">
+                            Cập nhật trực tiếp - Nhanh chóng - Chính xác
+                        </div>
+                    </div>
+                    
+                    <!-- Region Tabs -->
+                    <div class="region-tabs">
+                        <button class="region-tab active" onclick="switchRegion('all')">
+                            🏠 Tất cả
+                        </button>
+                        <button class="region-tab" onclick="switchRegion('mien-bac')">
+                            🎯 Miền Bắc
+                        </button>
+                        <button class="region-tab" onclick="switchRegion('mien-nam')">
+                            🌴 Miền Nam
+                        </button>
+                        <button class="region-tab" onclick="switchRegion('mien-trung')">
+                            ⛰️ Miền Trung
+                        </button>
+                    </div>
+                    
+                    <!-- Iframe - Tất cả -->
+                    <iframe 
+                        id="lottery-iframe"
+                        class="lottery-iframe" 
+                        src="https://www.minhngoc.net.vn/free/index.php" 
+                        height="2000"
+                        frameborder="0" 
+                        scrolling="auto">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- SOCCER SIDEBAR -->
+            <div class="soccer-sidebar">
+                <!-- BANNER SIDEBAR -->
+                <div class="banner-ad" onclick="window.open('https://your-link.com', '_blank')">
+                    <div class="banner-ad-sidebar">
+                        📱 BANNER<br>
+                        (300x250)<br>
+                        💰 ADSENSE 💰
+                    </div>
+                </div>
+
+                <!-- AFFILIATE LINKS BOX -->
+                <div class="affiliate-links">
+                    <div class="affiliate-title">🔗 Liên Kết Hữu Ích</div>
+                    
+                    <!-- BIG REGISTER BUTTON -->
+                    <div class="big-register-container">
+                        <a href="https://t.me/HUYMASTERQH88" class="big-register-btn" target="_blank">
+                            <div class="register-icon">💎</div>
+                            <div class="register-text">
+                                <div class="register-title">ĐĂNG KÝ NHẬN TRẢI NGHIỆM</div>
+                                <div class="register-subtitle">Nhắn Telegram nhận khuyến mãi ngay!</div>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <div class="affiliate-buttons">
+                        <a href="https://hq.wzqx.xyz/?inviteCode=45555616" class="affiliate-btn primary" target="_blank">
+                            🎲 Nhà cái uy tín QH88
+                        </a>
+                        <a href="soi-keo.html" class="affiliate-btn" target="_blank">
+                            ⚽ Kèo Hot
+                        </a>
+                        <a href="thong-ke.html" class="affiliate-btn" target="_blank">
+                            📊 Thống kê
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sidebar-header">
+                    <div class="sidebar-title">⚽ SOI KÈO HÔM NAY</div>
+                    <div class="sidebar-subtitle">3 Trận HOT - Tỷ lệ chính xác 82%</div>
+                </div>
+
+                <!-- Match 1 - MEGA HOT -->
+                <div class="match-card-compact mega-hot">
+                    <div class="match-badge-mini mega-hot">🔥🔥🔥 MEGA HOT</div>
+                    <div class="match-time-compact">🏆 Premier League • ⏰ 22:00</div>
+                    <div class="match-teams-compact">
+                        Manchester United vs Liverpool
+                    </div>
+                    <div class="match-prediction-compact">
+                        <div class="prediction-label-compact">🎯 Dự đoán:</div>
+                        <div class="prediction-value-compact">Liverpool -0.5 • TÀI 2.5 • Tỷ số: 1-2</div>
+                    </div>
+                    <div class="match-confidence">
+                        <span class="confidence-label">Độ tin cậy:</span>
+                        <span class="confidence-value">✅ 85%</span>
+                    </div>
+                </div>
+
+                <!-- Match 2 - HOT -->
+                <div class="match-card-compact">
+                    <div class="match-badge-mini hot">⭐ HOT</div>
+                    <div class="match-time-compact">🇪🇸 La Liga • ⏰ 03:00</div>
+                    <div class="match-teams-compact">
+                        Real Madrid vs Barcelona
+                    </div>
+                    <div class="match-prediction-compact">
+                        <div class="prediction-label-compact">🎯 Dự đoán:</div>
+                        <div class="prediction-value-compact">Real -0.25 • TÀI 3 • Tỷ số: 2-1</div>
+                    </div>
+                    <div class="match-confidence">
+                        <span class="confidence-label">Độ tin cậy:</span>
+                        <span class="confidence-value">✅ 78%</span>
+                    </div>
+                </div>
+
+                <!-- Match 3 - HOT -->
+                <div class="match-card-compact">
+                    <div class="match-badge-mini hot">⭐ HOT</div>
+                    <div class="match-time-compact">🇮🇹 Serie A • ⏰ 02:45</div>
+                    <div class="match-teams-compact">
+                        AC Milan vs Juventus
+                    </div>
+                    <div class="match-prediction-compact">
+                        <div class="prediction-label-compact">🎯 Dự đoán:</div>
+                        <div class="prediction-value-compact">ĐỒNG BANH • XỈU 2.5 • Tỷ số: 1-1</div>
+                    </div>
+                    <div class="match-confidence">
+                        <span class="confidence-label">Độ tin cậy:</span>
+                        <span class="confidence-value">✅ 72%</span>
+                    </div>
+                </div>
+
+                <!-- BANNER SIDEBAR -->
+                <div class="banner-ad" onclick="window.open('https://your-vip-link.com', '_blank')">
+                    <div class="banner-ad-sidebar">
+                        📱 QUẢNG CÁO<br>
+                        (300x250)
+                    </div>
+                </div>
+
+                <!-- VIP Banner -->
+                <div class="vip-banner-compact">
+                    <div class="vip-title-compact">👑 Tips VIP Độc Quyền</div>
+                    <div class="vip-desc-compact">
+                        Phân tích chi tiết + Kèo đặc biệt + Tỷ lệ 91%
+                    </div>
+                    <button class="vip-btn-compact" onclick="window.open('https://your-vip-link.com', '_blank')">
+                        Đăng Ký VIP - 299K/tháng
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- BANNER BOTTOM -->
+        <div class="banner-ad" onclick="window.open('https://your-partner-link.com', '_blank')">
+            <div class="banner-ad-top">
+                🎯 BANNER QUẢNG CÁO (728x90) - DÀNH CHO ĐỐI TÁC 🎯
+            </div>
+        </div>
+
+        <footer>
+            <p style="font-size: 1.2em; font-weight: bold;">🎰⚽ SOIKEO365.ONLINE</p>
+            <p style="margin-top: 10px; opacity: 0.8;">
+                Kết Quả Xổ Số (Minh Ngọc™) • Soi Kèo Bóng Đá Chính Xác
+            </p>
+            <p style="margin-top: 15px; font-size: 0.9em; opacity: 0.6;">
+                ⚠️ Website chỉ cung cấp thông tin giải trí. Không khuyến khích cá cược bất hợp pháp.
+            </p>
+            <p style="margin-top: 10px; font-size: 0.85em; opacity: 0.5;">
+                © 2024 SoiKeo365. All rights reserved. | Powered by Minh Ngọc™
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Switch between regions
+        function switchRegion(region) {
+            const iframe = document.getElementById('lottery-iframe');
+            const tabs = document.querySelectorAll('.region-tab');
+            
+            // Remove active class from all tabs
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+            
+            // Change iframe source based on region
+            const urls = {
+                'all': 'https://www.minhngoc.net.vn/free/index.php',
+                'mien-bac': 'https://www.minhngoc.net.vn/free/ket-qua-xo-so/mien-bac.html',
+                'mien-nam': 'https://www.minhngoc.net.vn/free/ket-qua-xo-so/mien-nam.html',
+                'mien-trung': 'https://www.minhngoc.net.vn/free/ket-qua-xo-so/mien-trung.html'
+            };
+            
+            iframe.src = urls[region];
+            console.log('Đã chuyển sang:', region);
+        }
+
+        // Console log for debugging
+        console.log('✅ Website đã sẵn sàng!');
+        console.log('📡 Dữ liệu xổ số: Minh Ngọc™ (Tự động)');
+        console.log('💰 Chi phí: 0đ/tháng');
+    </script>
+</body>
+</html>

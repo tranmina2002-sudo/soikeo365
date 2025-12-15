@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thống Kê - SoiKeo365</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            border: 2px solid rgba(255,215,0,0.3);
+        }
+        
+        .logo {
+            text-align: center;
+            color: #ffd700;
+            font-size: 3em;
+            font-weight: 900;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+        
+        .tagline {
+            text-align: center;
+            color: #fff;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .nav-tab {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.2);
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .nav-tab:hover {
+            background: rgba(255,215,0,0.2);
+            border-color: #ffd700;
+        }
+        
+        .nav-tab.active {
+            background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+            border-color: #ffd700;
+            color: #1a1a2e;
+        }
+        
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2.2fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        /* Stats Main */
+        .stats-main {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .stats-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .stats-header {
+            border-bottom: 3px solid #ffd700;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .stats-title {
+            font-size: 2em;
+            font-weight: bold;
+            color: #1e3c72;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .stats-subtitle {
+            color: #666;
+            margin-top: 8px;
+            font-size: 0.9em;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(102,126,234,0.4);
+        }
+        
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+        
+        .stat-subvalue {
+            font-size: 0.85em;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+        
+        /* Table */
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .stats-table th {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        .stats-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .stats-table tr:hover {
+            background: rgba(255,215,0,0.1);
+        }
+        
+        .number-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+            color: #333;
+            padding: 5px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            min-width: 50px;
+            text-align: center;
+        }
+        
+        .frequency-bar {
+            height: 8px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+            margin-top: 5px;
+        }
+        
+        /* Chart Container */
+        .chart-container {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 200px;
+            gap: 10px;
+        }
+        
+        .chart-bar {
+            flex: 1;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .chart-bar:hover {
+            opacity: 0.8;
+            transform: scaleY(1.05);
+        }
+        
+        .chart-label {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #495057;
+        }
+        
+        .chart-value {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: bold;
+            color: #1e3c72;
+        }
+        
+        /* Hot Numbers */
+        .hot-numbers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .hot-number {
+            background: linear-gradient(135deg, #ff3333 0%, #ff6b6b 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 1.3em;
+            box-shadow: 0 5px 15px rgba(255,51,51,0.3);
+            animation: pulse-hot 2s infinite;
+        }
+        
+        @keyframes pulse-hot {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* Sidebar */
+        .stats-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .sidebar-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Big Register Button */
+        .big-register-container {
+            margin-bottom: 20px;
+        }
+        
+        .big-register-btn {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(135deg, #ff3333 0%, #ff6b6b 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(255,51,51,0.4);
+            animation: pulse-glow 2s infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 8px 25px rgba(255,51,51,0.4);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 12px 35px rgba(255,51,51,0.6);
+                transform: scale(1.02);
+            }
+        }
+        
+        .big-register-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 40px rgba(255,51,51,0.6);
+        }
+        
+        .register-icon {
+            font-size: 3em;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .register-text {
+            flex: 1;
+        }
+        
+        .register-title {
+            font-size: 1.2em;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .register-subtitle {
+            font-size: 0.85em;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+        
+        /* Quick Links */
+        .quick-link {
+            display: block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            margin-bottom: 10px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .quick-link:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+        
+        /* Win Rate */
+        .win-rate-container {
+            margin-top: 20px;
+        }
+        
+        .win-rate-item {
+            margin-bottom: 15px;
+        }
+        
+        .win-rate-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .win-rate-bar {
+            height: 25px;
+            background: #e9ecef;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .win-rate-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85em;
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .chart-bars {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🎰 SOIKEO365</div>
+            <div class="tagline">Thống Kê Xổ Số & Soi Kèo Chuyên Nghiệp</div>
+            <div class="nav-tabs">
+                <button class="nav-tab" onclick="window.location.href='index.html'">🎰 Xổ Số</button>
+                <button class="nav-tab" onclick="window.location.href='soi-keo.html'">⚽ Soi Kèo</button>
+                <button class="nav-tab active">📊 Thống Kê</button>
+            </div>
+        </header>
+
+        <div class="content-grid">
+            <!-- STATS MAIN -->
+            <div class="stats-main">
+                <!-- Lottery Stats -->
+                <div class="stats-card">
+                    <div class="stats-header">
+                        <div class="stats-title">
+                            🎰 THỐNG KÊ XỔ SỐ
+                        </div>
+                        <div class="stats-subtitle">Phân tích 30 ngày gần nhất</div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-label">Đầu lô HOT nhất</div>
+                            <div class="stat-value">7</div>
+                            <div class="stat-subvalue">Xuất hiện 156 lần</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Đuôi lô HOT nhất</div>
+                            <div class="stat-value">3</div>
+                            <div class="stat-subvalue">Xuất hiện 142 lần</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Số gan nhất</div>
+                            <div class="stat-value">45</div>
+                            <div class="stat-subvalue">12 ngày chưa về</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Tổng giải DB</div>
+                            <div class="stat-value">90</div>
+                            <div class="stat-subvalue">Trong 30 ngày</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hot Numbers -->
+                    <h3 style="color: #1e3c72; margin: 25px 0 15px 0;">🔥 Dàn Đề HOT (30 ngày):</h3>
+                    <div class="hot-numbers">
+                        <div class="hot-number">07</div>
+                        <div class="hot-number">13</div>
+                        <div class="hot-number">27</div>
+                        <div class="hot-number">36</div>
+                        <div class="hot-number">48</div>
+                        <div class="hot-number">52</div>
+                        <div class="hot-number">73</div>
+                        <div class="hot-number">81</div>
+                        <div class="hot-number">94</div>
+                    </div>
+                    
+                    <!-- Frequency Chart -->
+                    <h3 style="color: #1e3c72; margin: 25px 0 15px 0;">📊 Biểu Đồ Tần Suất:</h3>
+                    <div class="chart-container">
+                        <div class="chart-bars">
+                            <div>
+                                <div class="chart-bar" style="height: 80%;">
+                                    <div class="chart-value">45</div>
+                                </div>
+                                <div class="chart-label">0</div>
+                            </div>
+                            <div>
+                                <div class="chart-bar" style="height: 65%;">
+                                    <div class="chart-value">38</div>
+                                </div>
+                                <div class="chart-label">1</div>
+                            </div>
+                            <div>
+                                <div class="chart-bar" style="height: 90%;">
+                                    <div class="chart-value">52</div>
+                                </div>
+                                <div class="chart-label">2</div>
+                            </div>
+                            <div>
+                                <div class="chart-bar" style="height: 95%;">
+                                    <div class="chart-value">56</div>
+                                </div>
+                                <div class="chart-label">3</div>
+                            </div>
+                            <div>
+                                <div class="chart-bar" style="height: 70%;">
+                                    <div class="chart-value">42</div>
+                                </div>
+                                <div class="chart-label">4</div>
+                            </div>
+                            <div>
+                                <div class="chart-bar" style="height: 60%;">
+                                    <div class="chart-value">35</div>
+                                </div>
+                                <div class="chart-label">5</div>
+                            </div>
+                            <div>
+                                <div class="chart-bar" style="height: 75%;">
+                                    <div class="chart-value">44</div>
+                                </div>
+                                <div class="chart-label">6</div>
+                            </div>
+                            <div>
+                                <div class="chart-bar" style="height: 100%;">
+                                    <div class="chart-value">58</div>
+                                </div>
+                                <div class="chart-label">7</div>
+                            </div>
+                            <div>
+                                <div class="chart-bar" style="height: 68%;">
+                                    <div class="chart-value">40</div>
+                                </div>
+                                <div class="chart-label">8</div>
+                            </div>
+                            <div>
+                                <div class="chart-bar" style="height: 85%;">
+                                    <div class="chart-value">50</div>
+                                </div>
+                                <div class="chart-label">9</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Frequency Table -->
+                    <h3 style="color: #1e3c72; margin: 25px 0 15px 0;">📋 Bảng Tần Suất Chi Tiết:</h3>
+                    <table class="stats-table">
+                        <thead>
+                            <tr>
+                                <th>Số</th>
+                                <th>Lần xuất hiện</th>
+                                <th>Tần suất</th>
+                                <th>Ngày gan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="number-badge">07</span></td>
+                                <td>58 lần</td>
+                                <td>
+                                    <div class="frequency-bar" style="width: 95%;"></div>
+                                </td>
+                                <td>2 ngày</td>
+                            </tr>
+                            <tr>
+                                <td><span class="number-badge">13</span></td>
+                                <td>56 lần</td>
+                                <td>
+                                    <div class="frequency-bar" style="width: 92%;"></div>
+                                </td>
+                                <td>1 ngày</td>
+                            </tr>
+                            <tr>
+                                <td><span class="number-badge">27</span></td>
+                                <td>52 lần</td>
+                                <td>
+                                    <div class="frequency-bar" style="width: 85%;"></div>
+                                </td>
+                                <td>0 ngày</td>
+                            </tr>
+                            <tr>
+                                <td><span class="number-badge">36</span></td>
+                                <td>50 lần</td>
+                                <td>
+                                    <div class="frequency-bar" style="width: 82%;"></div>
+                                </td>
+                                <td>3 ngày</td>
+                            </tr>
+                            <tr>
+                                <td><span class="number-badge">48</span></td>
+                                <td>48 lần</td>
+                                <td>
+                                    <div class="frequency-bar" style="width: 78%;"></div>
+                                </td>
+                                <td>1 ngày</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Soccer Stats -->
+                <div class="stats-card">
+                    <div class="stats-header">
+                        <div class="stats-title">
+                            ⚽ THỐNG KÊ SOI KÈO
+                        </div>
+                        <div class="stats-subtitle">Hiệu suất dự đoán tháng này</div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">
+                            <div class="stat-label">Tỷ lệ chính xác</div>
+                            <div class="stat-value">82%</div>
+                            <div class="stat-subvalue">67/82 trận thắng</div>
+                        </div>
+                        <div class="stat-item" style="background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);">
+                            <div class="stat-label">Trận MEGA HOT</div>
+                            <div class="stat-value">24</div>
+                            <div class="stat-subvalue">Win rate: 91%</div>
+                        </div>
+                        <div class="stat-item" style="background: linear-gradient(135deg, #ff3333 0%, #ff6b6b 100%);">
+                            <div class="stat-label">Tips VIP</div>
+                            <div class="stat-value">18</div>
+                            <div class="stat-subvalue">Win rate: 94%</div>
+                        </div>
+                        <div class="stat-item" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <div class="stat-label">Tổng trận</div>
+                            <div class="stat-value">82</div>
+                            <div class="stat-subvalue">Trong tháng 12</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Win Rate by League -->
+                    <h3 style="color: #1e3c72; margin: 25px 0 15px 0;">🏆 Tỷ Lệ Thắng Theo Giải:</h3>
+                    <div class="win-rate-container">
+                        <div class="win-rate-item">
+                            <div class="win-rate-label">
+                                <span>🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</span>
+                                <span>91%</span>
+                            </div>
+                            <div class="win-rate-bar">
+                                <div class="win-rate-fill" style="width: 91%;">21/23 trận</div>
+                            </div>
+                        </div>
+                        <div class="win-rate-item">
+                            <div class="win-rate-label">
+                                <span>🇪🇸 La Liga</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="win-rate-bar">
+                                <div class="win-rate-fill" style="width: 85%;">17/20 trận</div>
+                            </div>
+                        </div>
+                        <div class="win-rate-item">
+                            <div class="win-rate-label">
+                                <span>🇮🇹 Serie A</span>
+                                <span>78%</span>
+                            </div>
+                            <div class="win-rate-bar">
+                                <div class="win-rate-fill" style="width: 78%;">14/18 trận</div>
+                            </div>
+                        </div>
+                        <div class="win-rate-item">
+                            <div class="win-rate-label">
+                                <span>🇩🇪 Bundesliga</span>
+                                <span>82%</span>
+                            </div>
+                            <div class="win-rate-bar">
+                                <div class="win-rate-fill" style="width: 82%;">15/18 trận</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIDEBAR -->
+            <div class="stats-sidebar">
+                <!-- Big Register Button -->
+                <div class="big-register-container">
+                    <a href="https://t.me/HUYMASTERQH88" class="big-register-btn" target="_blank">
+                        <div class="register-icon">💎</div>
+                        <div class="register-text">
+                            <div class="register-title">ĐĂNG KÝ NHẬN TRẢI NGHIỆM</div>
+                            <div class="register-subtitle">Nhắn Telegram nhận khuyến mãi ngay!</div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="sidebar-card">
+                    <div class="sidebar-title">🔗 Liên Kết Nhanh</div>
+                    <a href="https://hq.wzqx.xyz/?inviteCode=45555616" class="quick-link" target="_blank">
+                        🎲 Nhà cái uy tín QH88
+                    </a>
+                    <a href="index.html" class="quick-link">
+                        🎰 Xem Kết Quả Xổ Số
+                    </a>
+                    <a href="soi-keo.html" class="quick-link">
+                        ⚽ Xem Soi Kèo Hôm Nay
+                    </a>
+                </div>
+
+                <!-- Recent Stats -->
+                <div class="sidebar-card">
+                    <div class="sidebar-title">📈 Thống Kê Tuần Này</div>
+                    <div style="margin-top: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 12px; padding: 10px; background: #f8f9fa; border-radius: 8px;">
+                            <span style="font-weight: bold;">Trận thắng:</span>
+                            <span style="color: #28a745; font-weight: bold;">18/21</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 12px; padding: 10px; background: #f8f9fa; border-radius: 8px;">
+                            <span style="font-weight: bold;">Win rate:</span>
+                            <span style="color: #28a745; font-weight: bold;">85.7%</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 10px; background: #f8f9fa; border-radius: 8px;">
+                            <span style="font-weight: bold;">Tips VIP:</span>
+                            <span style="color: #ff3333; font-weight: bold;">5/5 ✅</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hot Tips -->
+                <div class="sidebar-card">
+                    <div class="sidebar-title">🔥 Tips HOT Nhất</div>
+                    <div style="margin-top: 15px;">
+                        <div style="padding: 12px; background: linear-gradient(135deg, rgba(255,51,51,0.1) 0%, rgba(255,107,107,0.1) 100%); border-left: 4px solid #ff3333; border-radius: 8px; margin-bottom: 12px;">
+                            <div style="font-weight: bold; color: #ff3333; margin-bottom: 5px;">Man City vs Arsenal</div>
+                            <div style="font-size: 0.85em; color: #666;">Win rate: 95% ✅</div>
+                        </div>
+                        <div style="padding: 12px; background: linear-gradient(135deg, rgba(255,215,0,0.1) 0%, rgba(255,140,0,0.1) 100%); border-left: 4px solid #ffd700; border-radius: 8px; margin-bottom: 12px;">
+                            <div style="font-weight: bold; color: #ff8c00; margin-bottom: 5px;">Real vs Barcelona</div>
+                            <div style="font-size: 0.85em; color: #666;">Win rate: 91% ✅</div>
+                        </div>
+                        <div style="padding: 12px; background: linear-gradient(135deg, rgba(40,167,69,0.1) 0%, rgba(32,201,151,0.1) 100%); border-left: 4px solid #28a745; border-radius: 8px;">
+                            <div style="font-weight: bold; color: #28a745; margin-bottom: 5px;">Bayern vs Dortmund</div>
+                            <div style="font-size: 0.85em; color: #666;">Win rate: 88% ✅</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p style="font-size: 1.2em; font-weight: bold;">🎰⚽ SOIKEO365.COM</p>
+            <p style="margin-top: 10px; opacity: 0.8;">
+                Thống Kê Chuyên Nghiệp • Dữ Liệu Chính Xác
+            </p>
+            <p style="margin-top: 15px; font-size: 0.9em; opacity: 0.6;">
+                ⚠️ Website chỉ cung cấp thông tin giải trí. Không khuyến khích cá cược bất hợp pháp.
+            </p>
+            <p style="margin-top: 10px; font-size: 0.85em; opacity: 0.5;">
+                © 2024 SoiKeo365. All rights reserved.
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
